@@ -3,6 +3,16 @@
     <!-- Title of the home screen bar; follows the language chosen in the app. app_name stays the brand. -->
     <string name="home_title">Personal Expenses</string>
     <string name="menu_spent">Expenses</string>
+    <string name="summary_title">Summary</string>
+    <string name="menu_info">Information</string>
+    <string name="info_about_title">About the app</string>
+    <string name="info_about_text">Gastos Personales helps you keep track of where your money goes. Log each expense with its description, date, amount, currency and category, and review the summary and the report by category and date range. Your data stays on your phone: no account and no internet connection needed.</string>
+    <string name="info_products_title">Other products</string>
+    <string name="info_products_text">Discover other related products.</string>
+    <string name="info_products_button">See other products</string>
+    <!-- Opened in the browser from the menu; the app itself does not connect to the internet. -->
+    <string name="related_products_url" translatable="false">https://landinpage-product.vercel.app/</string>
+    <string name="products_no_browser">No browser found to open the link</string>
     <string name="spent_new">New expense</string>
     <string name="spent_add">Add expense</string>
     <string name="spent_empty">No expenses yet. Tap + to add one.</string>

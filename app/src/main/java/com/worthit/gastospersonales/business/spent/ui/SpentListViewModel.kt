@@ -49,7 +49,8 @@ class SpentListViewModel(private val repository: SpentRepository) : ViewModel() 
                             amount = "${it.getAmount().toDisplayAmount()} ${it.getCoin().getCode()}",
                             category = it.getCategory().getCode()
                         )
-                    }
+                    },
+                    summary = summaryRows(list)
                 )
             }
         }
