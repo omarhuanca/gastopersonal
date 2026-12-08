@@ -9,6 +9,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.worthit.gastospersonales.R
@@ -23,6 +24,7 @@ class SpentListFragment : Fragment(R.layout.fragment_spent_list) {
     private var _binding: FragmentSpentListBinding? = null
     private val binding get() = _binding!!
     private val viewModel: SpentListViewModel by viewModels { SpentListViewModel.Factory }
+    private val summaryAdapter = SpentSummaryAdapter()
     private val adapter = SpentAdapter(
         onShare = { item -> share(item) },
         onEdit = { item -> edit(item) },
@@ -34,7 +36,7 @@ class SpentListFragment : Fragment(R.layout.fragment_spent_list) {
         _binding = FragmentSpentListBinding.bind(view)
 
         binding.recyclerSpents.layoutManager = LinearLayoutManager(requireContext())
-        binding.recyclerSpents.adapter = adapter
+        binding.recyclerSpents.adapter = ConcatAdapter(summaryAdapter, adapter)
         binding.fabAdd.setOnClickListener {
             findNavController().navigate(R.id.spentFormFragment)
         }
@@ -42,6 +44,7 @@ class SpentListFragment : Fragment(R.layout.fragment_spent_list) {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
+                    summaryAdapter.submitSummary(state.summary)
                     adapter.submitList(state.spents)
                     binding.textEmpty.visibility =
                         if (state.spents.isEmpty()) View.VISIBLE else View.GONE

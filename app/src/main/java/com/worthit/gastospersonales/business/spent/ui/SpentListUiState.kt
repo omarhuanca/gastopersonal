@@ -11,5 +11,7 @@ data class SpentItem(
 )
 
 data class SpentListUiState(
-    val spents: List<SpentItem> = emptyList()
+    val spents: List<SpentItem> = emptyList(),
+    // Totals of all the records by category and coin; empty when there are no records.
+    val summary: List<SummaryRow> = emptyList()
 )

@@ -3,6 +3,7 @@
     <!-- Title of the home screen bar; follows the language chosen in the app. app_name stays the brand. -->
     <string name="home_title">Personal Expenses</string>
     <string name="menu_spent">Expenses</string>
+    <string name="summary_title">Summary</string>
     <string name="spent_new">New expense</string>
     <string name="spent_add">Add expense</string>
     <string name="spent_empty">No expenses yet. Tap + to add one.</string>
