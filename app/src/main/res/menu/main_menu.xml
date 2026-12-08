@@ -18,7 +18,7 @@
         android:title="@string/menu_language"
         app:showAsAction="never" />
     <item
-        android:id="@+id/action_products"
-        android:title="@string/menu_products"
+        android:id="@+id/infoFragment"
+        android:title="@string/menu_info"
         app:showAsAction="never" />
 </menu>

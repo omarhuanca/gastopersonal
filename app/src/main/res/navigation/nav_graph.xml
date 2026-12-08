@@ -40,4 +40,10 @@
         android:name="com.worthit.gastospersonales.business.spent.ui.report.CategoryDetailFragment"
         android:label="@string/report_detail_title"
         tools:layout="@layout/fragment_category_detail" />
+
+    <fragment
+        android:id="@+id/infoFragment"
+        android:name="com.worthit.gastospersonales.business.info.ui.InfoFragment"
+        android:label="@string/menu_info"
+        tools:layout="@layout/fragment_info" />
 </navigation>

@@ -3,7 +3,12 @@
     <string name="home_title">Gastos Personales</string>
     <string name="menu_spent">Gastos</string>
     <string name="summary_title">Resumen</string>
-    <string name="menu_products">Otros productos</string>
+    <string name="menu_info">Información</string>
+    <string name="info_about_title">Sobre la aplicación</string>
+    <string name="info_about_text">Gastos Personales te ayuda a anotar en qué gastas tu dinero. Registra cada gasto con su descripción, fecha, monto, moneda y categoría, y revisa el resumen y el reporte por categoría y rango de fechas. Tus datos se guardan en tu teléfono: no necesita cuenta ni conexión a internet.</string>
+    <string name="info_products_title">Otros productos</string>
+    <string name="info_products_text">Conoce otros productos relacionados.</string>
+    <string name="info_products_button">Ver otros productos</string>
     <string name="products_no_browser">No se encontró un navegador para abrir el enlace</string>
     <string name="spent_new">Nuevo gasto</string>
     <string name="spent_add">Agregar gasto</string>
