@@ -1,7 +1,11 @@
 package com.worthit.gastospersonales
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -49,11 +53,16 @@ class MainActivity : AppCompatActivity() {
 
         binding.toolbar.inflateMenu(R.menu.main_menu)
         binding.toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.action_language) {
-                showLanguageDialog()
-                true
-            } else {
-                NavigationUI.onNavDestinationSelected(item, navController)
+            when (item.itemId) {
+                R.id.action_language -> {
+                    showLanguageDialog()
+                    true
+                }
+                R.id.action_products -> {
+                    openRelatedProducts()
+                    true
+                }
+                else -> NavigationUI.onNavDestinationSelected(item, navController)
             }
         }
         navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -62,6 +71,16 @@ class MainActivity : AppCompatActivity() {
             // Home shows the app title in the chosen language; every other screen shows its own name.
             // NavigationUI already sets the label, this only swaps the home label for the app title.
             binding.toolbar.title = if (isHome) getString(R.string.home_title) else destination.label
+        }
+    }
+
+    // The link opens in the user's browser, so the app needs no internet permission.
+    private fun openRelatedProducts() {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.related_products_url)))
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.products_no_browser, Toast.LENGTH_LONG).show()
         }
     }
 

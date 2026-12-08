@@ -4,6 +4,10 @@
     <string name="home_title">Personal Expenses</string>
     <string name="menu_spent">Expenses</string>
     <string name="summary_title">Summary</string>
+    <string name="menu_products">Other products</string>
+    <!-- Opened in the browser from the menu; the app itself does not connect to the internet. -->
+    <string name="related_products_url" translatable="false">https://landinpage-product.vercel.app/</string>
+    <string name="products_no_browser">No browser found to open the link</string>
     <string name="spent_new">New expense</string>
     <string name="spent_add">Add expense</string>
     <string name="spent_empty">No expenses yet. Tap + to add one.</string>

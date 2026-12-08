@@ -3,6 +3,8 @@
     <string name="home_title">Gastos Personales</string>
     <string name="menu_spent">Gastos</string>
     <string name="summary_title">Resumen</string>
+    <string name="menu_products">Otros productos</string>
+    <string name="products_no_browser">No se encontró un navegador para abrir el enlace</string>
     <string name="spent_new">Nuevo gasto</string>
     <string name="spent_add">Agregar gasto</string>
     <string name="spent_empty">Aún no hay gastos. Toca + para agregar uno.</string>
