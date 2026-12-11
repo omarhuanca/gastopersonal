@@ -4,6 +4,7 @@ import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
@@ -14,11 +15,19 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.worthit.gastospersonales.core.update.InAppUpdate
 import com.worthit.gastospersonales.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+
+    private val appUpdateManager by lazy { AppUpdateManagerFactory.create(this) }
+
+    // Cancelling the update is allowed: the app stays usable and asks again on the next launch.
+    private val updateLauncher =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Same behavior on every Android version. The status bar keeps the screen color; only the
@@ -63,6 +72,12 @@ class MainActivity : AppCompatActivity() {
             // NavigationUI already sets the label, this only swaps the home label for the app title.
             binding.toolbar.title = if (isHome) getString(R.string.home_title) else destination.label
         }
+    }
+
+    // In onResume so an update the user left half way resumes when they come back.
+    override fun onResume() {
+        super.onResume()
+        InAppUpdate.check(appUpdateManager, updateLauncher)
     }
 
     // Changing the application locale recreates the activity with the new strings.
